@@ -84,6 +84,7 @@ NO_FAMILIAS = {
 # Frases que no encajan pero cuyas palabras sí aparecen en búsquedas buenas:
 # van como NEGATIVA EXACTA (sólo esa frase, letra por letra).
 EXACTAS = {
+    "tongue repierced": "piercing de lengua: otro producto",
     "tongue scraper with stand": "pide pedestal; traemos estuche",
     "tongue scraper with teeth": "pide dientes o cerdas; el nuestro es liso",
     "very thick tongue scraper": "pide uno grueso; el nuestro es una lámina",
@@ -116,16 +117,16 @@ EXACTAS = {
 
 # Las que se miran con más plata, no con negativas.
 OPORTUNIDADES = {
-    "tongue scraper for adults": "en la automática vendió 10 en 32 (CTR 0,7–1,9%); en la manual exacta, 5 en 74 (CTR 0,31–0,40%, −$63,29 en dos semanas). Se pausa en la manual y vuelve a la automática (semana 11, paso 1)",
-    "tongue cleaner": "en la manual exacta desde el 4-11 a $1,00: 1 en 3. Queda en $1,00",
+    "tongue scraper for adults": "en la automática vendió 10 en 32 (CTR 0,7–1,9%); en la manual exacta, 5 en 74 (CTR 0,31–0,40%, −$63,29 en dos semanas). Pausada en la manual desde el 17-11 (74 clics, 5 compras, ACoS 109%)",
+    "tongue cleaner": "en la manual exacta desde el 4-11; $0,90 desde la semana 12",
 }
 NUCLEO = {
-    "tongue scraper": "la búsqueda principal. En la manual exacta desde el 4-11 y negativa exacta en la automática. Semana 11 a $1,20: 7 clics, 1 pedido. Queda en $1,20 hasta el 25-11 (semana 11, sección 10). Nunca de frase",
+    "tongue scraper": "la búsqueda principal. En la manual exacta desde el 4-11 y negativa exacta en la automática. Semana 13 a $1,05: 40 clics, 6 pedidos, ACoS 37%. Nunca de frase",
 }
 
 # Las tres de la manual exacta (en la campaña nueva desde el 4-11) y su puja de la semana 10, paso 1.
 # Las usa el resumen de la hoja madre.
-MANUAL_NUEVAS = {"tongue scraper": 1.20, "tongue scraper for adults": None, "tongue cleaner": 1.00}  # None: se pausa (semana 11)
+MANUAL_NUEVAS = {"tongue scraper": 1.05, "tongue scraper for adults": None, "tongue cleaner": 0.90}  # None: se pausa (semana 11)
 REGLA_MANUAL = (10, 0.17)  # para sumar otra a la manual: 10 clics o más y conversión de 17% o más
 
 # Lo que ya está cargado. Sólo lo que consta en las hojas o en los pendientes.
@@ -160,6 +161,7 @@ NOTAS_FRASE = {
 }
 
 NOTAS_SEMANA = {
+    13: "Black Friday y Cyber Monday, con cupón y presupuestos cambiados. 16 compras en 68 clics: «tongue scraper» 6 en 40 a $1,05; el resto, 10 en 28. Una compra es halo ($10,99, otro artículo de la marca). Una exacta nueva (tongue repierced). La semana 12 no tiene informe de términos.",
     11: "4 pedidos en 71 clics. «tongue scraper for adults» en la manual exacta: 2 en 36, CTR 0,31%. "
         "La automática no vendió (0 en 23). Las negativas de pasta, hilo y cepillo se ven desde el 15-11 "
         "(ninguna línea después del 14). «tongue scraper blue» (exacta de la semana 9) salió el 16-11: "
@@ -590,12 +592,12 @@ def pagina(frases, fichas, otros, por_semana, repetidas, p, extra) -> tuple[str,
 <h3>Lo que no se agrega</h3>
 <p>Nada que no esté en las cajas.</p>
 <p>Nunca de frase <code>tongue scraper</code>, <code>electric</code>, <code>case</code> ni <code>kit</code> solas.</p>
-<p>Las pujas de la manual van en la <a href="reporte-campanas-zriceros-semana-11.html#pasos">semana 11</a>.</p>
+<p>Las pujas de la manual van en la <a href="reporte-campanas-zriceros-semana-13.html#pasos">semana 13</a>.</p>
 </div></div>
 
 <div class="paso"><span class="n">6</span><div class="t">
 <h3>Cómo se verifica</h3>
-<p>En el informe de la semana 12 no sale ninguna frase de las cajas.</p>
+<p>En el informe de la semana 14 no sale ninguna frase de las cajas.</p>
 <p>Si sale una, la negativa no se guardó: repetir el paso 3 o 4.</p>
 </div></div>
 
@@ -713,9 +715,9 @@ def resumen_madre(frases: dict, res: dict, ult: int) -> str:
     sinv = [t for t, f in frases.items() if not f["pedidos"]]
     nv, cv, pv, gv, _ = suma(vend)
     ns, cs, _, gs, _ = suma(sinv)
-    que = {"Núcleo": "manual exacta, $1,20 (sección 10)", "Oportunidad": "«for adults» a la automática (paso 1)",
-           "Madurar": f"esperar a {CLICS_DECIDIR} clics", "Negativa de frase": "Frases, caja 1 (paso 2)",
-           "Negativa exacta": "Frases, caja 2 (paso 2)", "Ya negativa": "exactas de la manual vieja (19-10)"}
+    que = {"Núcleo": "manual exacta, $1,05", "Oportunidad": "ver Frases",
+           "Madurar": f"esperar a {CLICS_DECIDIR} clics", "Negativa de frase": "Frases, caja 1",
+           "Negativa exacta": "Frases, caja 2", "Ya negativa": "exactas de la manual vieja (19-10)"}
     filas = []
     for v in ["Núcleo", "Oportunidad", "Madurar", "Negativa de frase", "Negativa exacta", "Ya negativa"]:
         ts = [t for t, (w, _) in clasif.items() if w == v]
@@ -745,12 +747,12 @@ def resumen_madre(frases: dict, res: dict, ult: int) -> str:
 </table>
 <h3 id="listas">Las listas de esta semana</h3>
 <table>
-<tr><th>Manual exacta: puja de la semana 12</th><th class="num">Clics*</th><th class="num">Pedidos</th><th class="num">Puja</th></tr>
+<tr><th>Manual exacta: puja al 30-11</th><th class="num">Clics*</th><th class="num">Pedidos</th><th class="num">Puja</th></tr>
 {manual}
 </table>
 <ul>
-<li><strong>Negativa exacta en la automática, todas las de Frases</strong> ({len(res["exacta"])}; las nuevas, paso 2): {", ".join(e(t) for t in res["exacta"])}.</li>
-<li><strong>Negativa de frase en la automática, todas las de Frases</strong> ({len(res["frase"])}; las nuevas, paso 2): {", ".join(e(t) for t in res["frase"])}.</li>
+<li><strong>Negativa exacta en la automática, todas las de Frases</strong> ({len(res["exacta"])}): {", ".join(e(t) for t in res["exacta"])}.</li>
+<li><strong>Negativa de frase en la automática, todas las de Frases</strong> ({len(res["frase"])}): {", ".join(e(t) for t in res["frase"])}.</li>
 <li><strong>A frase o a otra exacta con puja: {"ninguna" if not pasan else ", ".join(e(f["frase"]) for f in pasan)}.</strong>
 Regla: {cmin} clics o más y {pct(convmin, 0)} de conversión. Las más cerca: {cerca_txt}.</li>
 </ul>
