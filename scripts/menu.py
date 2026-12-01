@@ -42,7 +42,6 @@ SECCIONES = [
         ("diagnostico-campana-manual.html", "Campaña manual"),
         ("frases-zriceros.html", "Frases"),
         ("presupuesto-zriceros.html", "Presupuesto"),
-        ("segunda-revision-semana-13.html", "2.ª revisión sem. 13"),
         ("reporte-campanas-zriceros.html", "Semana 1"),
         ("reporte-campanas-zriceros-semana-2.html", "Semana 2"),
         ("reporte-campanas-zriceros-semana-3.html", "Semana 3"),
@@ -58,6 +57,8 @@ SECCIONES = [
         ("reporte-campanas-zriceros-semana-13.html", "Semana 13"),
     ], -1),
 ]
+# Hojas que ya no existen y sólo redirigen a otra (para no romper enlaces viejos): no van en el menú.
+REDIRECCIONES = {"segunda-revision-semana-13.html"}
 PORTADA = ("index.html", "Inicio", "")
 MARCA = "Zriceros en Amazon"
 
@@ -155,7 +156,7 @@ def main() -> int:
             print(f"actualizada: {archivo}")
 
     en_menu = {a for a, _, _ in hojas()}
-    sueltas = sorted(p.name for p in BASE.glob("*.html") if p.name not in en_menu)
+    sueltas = sorted(p.name for p in BASE.glob("*.html") if p.name not in en_menu and p.name not in REDIRECCIONES)
     if sueltas:
         print("OJO, hojas que no están en el menú:", ", ".join(sueltas), file=sys.stderr)
         return 1

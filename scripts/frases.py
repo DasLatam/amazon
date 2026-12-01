@@ -116,7 +116,6 @@ EXACTAS = {
     # semana 13 (30-11)
     "army green tongue scraper": "pide verde militar; el nuestro es negro",
     "tung scraper plastic": "pide plástico; el nuestro es acero («tung scraper» sola vende: no va de frase)",
-    "white tongue treatment": "busca un tratamiento para la lengua blanca, no un raspador",
 }
 
 # Las que se miran con más plata, no con negativas.
