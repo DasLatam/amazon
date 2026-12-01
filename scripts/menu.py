@@ -42,6 +42,7 @@ SECCIONES = [
         ("diagnostico-campana-manual.html", "Campaña manual"),
         ("frases-zriceros.html", "Frases"),
         ("presupuesto-zriceros.html", "Presupuesto"),
+        ("segunda-revision-semana-13.html", "2.ª revisión sem. 13"),
         ("reporte-campanas-zriceros.html", "Semana 1"),
         ("reporte-campanas-zriceros-semana-2.html", "Semana 2"),
         ("reporte-campanas-zriceros-semana-3.html", "Semana 3"),
