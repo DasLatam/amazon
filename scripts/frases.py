@@ -120,7 +120,7 @@ EXACTAS = {
 
 # Las que se miran con más plata, no con negativas.
 OPORTUNIDADES = {
-    "tongue scraper for adults": "en la automática vendió 10 en 32; en la manual exacta, 5 en 73, con 61 clics en páginas de producto. Pausada en la manual desde el 17-11. El 1-12 archivo su negativa exacta en la automática, con freno: vuelve a ser negativa si gasta $18 sin una compra o llega a 30 clics con menos de 4 (semana 13, paso 1)",
+    "tongue scraper for adults": "en la automática vendió 10 en 32; en la manual exacta, 5 en 73, con 61 clics en páginas de producto. Pausada en la manual desde el 17-11. El 1-12 se archiva su negativa exacta en la automática, con freno: vuelve a ser negativa si gasta $18 sin una compra o llega a 30 clics con menos de 4 (semana 13, paso 1)",
     "tongue cleaner": "en la manual exacta desde el 4-11; $0,90 desde la semana 12",
 }
 NUCLEO = {
