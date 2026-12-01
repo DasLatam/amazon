@@ -139,7 +139,7 @@ def poner(texto: str, bloque: str, marca: str, antes_de: re.Pattern | None, desp
         return texto[: m.end()] + "\n" + bloque + "\n" + texto[m.end():]
     if antes_de and (m := antes_de.search(texto)):
         return texto[: m.start()] + bloque + "\n\n" + texto[m.start():]
-    raise ValueError(f"no encontré dónde poner <!-- {marca} -->")
+    raise ValueError(f"no se encontró dónde poner <!-- {marca} -->")
 
 
 def main() -> int:

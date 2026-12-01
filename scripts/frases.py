@@ -1,7 +1,7 @@
 #!/usr/bin/python3
 """Frases: cada búsqueda con clics de todas las semanas, con su veredicto.
 
-Nació el 2026-10-22, cuando pedí un apartado «Frases» dentro de Seguimiento
+Nació el 2026-10-22, con el pedido de un apartado «Frases» dentro de Seguimiento
 de Ads para ir poniendo ahí el trabajo fino: qué búsquedas negativizar, cuáles
 dejar madurar y cuáles son una oportunidad. Lee los mismos CSV que
 `campanas.py` (`datos/semana-N_<desde>_<hasta>_terminos.csv`, reusa su lectura y el
@@ -44,19 +44,19 @@ HOJAS_TOTALES = {1: (11, 18.66, 4), 2: (34, 75.19, 5), 3: (53, 92.32, 9), 4: (56
                  8: (58, 83.99, 9), 9: (32, 39.53, 6), 10: (76, 94.12, 8),
                  11: (71, 86.63, 4), 13: (68, 71.78, 16)}
 
-# Familias: una palabra que describe un producto que no vendemos. Va como
+# Familias: una palabra que describe un producto que no se vende. Va como
 # NEGATIVA DE FRASE en la automática y corta todas las variantes que la contengan.
 # Zriceros: 3 raspadores de acero inoxidable 304, negros, con estuche de metal.
 FAMILIAS = {
     "copper": "somos de acero, no de cobre",
     "titanium": "somos de acero, no de titanio",
-    "disposable": "busca descartables; el nuestro dura años",
+    "disposable": "busca descartables; el raspador dura años",
     "toothbrush": "busca un cepillo de dientes",
     "palate": "expansor de paladar: otro producto",
     "tongue guard": "protector de lengua: otro producto",
-    "uv": "estuche con luz UV: no lo tenemos",
+    "uv": "estuche con luz UV: el producto no lo trae",
     "sanitizer": "esterilizador: otro producto",
-    "rubber": "mango o cepillo de goma: el nuestro es todo acero",
+    "rubber": "mango o cepillo de goma: el raspador es todo acero",
     "non metal": "pide que no sea de metal",
     "hygiene kit": "kit de higiene completo: otro producto",
     "brushing teeth": "kit para cepillarse los dientes",
@@ -76,8 +76,8 @@ NO_FAMILIAS = {
     "electric": "«electric tongue scraper» vendió (1 pedido en 2 clics, el 13-10)",
     "case": "«tongue scraper w case» vendió y «with case» está en la manual",
     "brush": "«tongue brush» vendió 2 unidades; «toothbrush» es otra palabra",
-    "kit": "«tongue scraper kit» describe lo nuestro; por eso «hygiene kit» y no «kit»",
-    "travel / mini / tiny / smaller mouth / gag": "tenemos dos tamaños, estuche de viaje y la ficha habla del reflejo",
+    "kit": "«tongue scraper kit» describe el producto; por eso «hygiene kit» y no «kit»",
+    "travel / mini / tiny / smaller mouth / gag": "el producto trae dos tamaños, estuche de viaje y la ficha habla del reflejo",
     "marcas (dr tung, mastermedi, equate, grin, gum, elevate)": "tres de seis vendieron: no se cierran",
 }
 
@@ -85,25 +85,25 @@ NO_FAMILIAS = {
 # van como NEGATIVA EXACTA (sólo esa frase, letra por letra).
 EXACTAS = {
     "tongue repierced": "piercing de lengua: otro producto",
-    "tongue scraper with stand": "pide pedestal; traemos estuche",
-    "tongue scraper with teeth": "pide dientes o cerdas; el nuestro es liso",
-    "very thick tongue scraper": "pide uno grueso; el nuestro es una lámina",
-    "tongue scraper it does rough": "pide uno áspero; el nuestro es liso",
+    "tongue scraper with stand": "pide pedestal; el producto trae estuche",
+    "tongue scraper with teeth": "pide dientes o cerdas; el raspador es liso",
+    "very thick tongue scraper": "pide uno grueso; el raspador es una lámina",
+    "tongue scraper it does rough": "pide uno áspero; el raspador es liso",
     "tongue buddy": "nombre de otro producto",
     "tongue scraper for adults fsa eligible": "pide apto para cuenta FSA; la ficha no lo es",
     "case for tongue scraper": "busca sólo el estuche",
     # semana 8 (27-10)
-    "tongue scraper under 3 dollars": "busca algo de $3; el nuestro sale $19,89",
-    "tongue scraper pink": "pide rosa; el nuestro es negro",
-    "tongue scraper clear plastic": "pide plástico transparente; el nuestro es acero",
-    "tongue scraper spiky": "pide púas; el nuestro es liso",
+    "tongue scraper under 3 dollars": "busca algo de $3; el raspador sale $19,89",
+    "tongue scraper pink": "pide rosa; el raspador es negro",
+    "tongue scraper clear plastic": "pide plástico transparente; el raspador es acero",
+    "tongue scraper spiky": "pide púas; el raspador es liso",
     "tung gel": "busca el gel de Tung, no un raspador",
     "hy1200": "modelo de otro producto",
     # semana 9 (4-11)
     "aquasonic tooth scraper": "raspador dental de la marca Aquasonic: otro producto",
     "combo flosser and tongue scraper": "combo de hilo dental y raspador de plástico",
-    "tongue scraper silicone": "pide silicona; el nuestro es acero",
-    "tongue scraper blue": "pide azul; el nuestro es negro",
+    "tongue scraper silicone": "pide silicona; el raspador es acero",
+    "tongue scraper blue": "pide azul; el raspador es negro",
     # semana 10 (11-11)
     "tepe special care": "cepillo de dientes Tepe: otro producto",
     "oral surgery recovery must haves": "busca cosas para después de una cirugía",
@@ -114,8 +114,8 @@ EXACTAS = {
     "surgical scrub brush": "cepillo quirúrgico de manos: otro producto",
     "men hygiene": "higiene masculina en general: no es un raspador",
     # semana 13 (30-11)
-    "army green tongue scraper": "pide verde militar; el nuestro es negro",
-    "tung scraper plastic": "pide plástico; el nuestro es acero («tung scraper» sola vende: no va de frase)",
+    "army green tongue scraper": "pide verde militar; el raspador es negro",
+    "tung scraper plastic": "pide plástico; el raspador es acero («tung scraper» sola vende: no va de frase)",
 }
 
 # Las que se miran con más plata, no con negativas.
@@ -141,7 +141,7 @@ NOTAS_FRASE = {
     "tongue scrapper for smaller mouth": "el mismo clic del 13-10 en dos informes: cuenta una vez",
     "tongue cleaner": "el neto en rojo son los 3 clics de PRIMALS a $2,68; en la automática gana",
     "tongue scraper": "en la automática, 116 clics, 19 pedidos, +$31,78; PRIMALS la pagaba $2,29",
-    "zricezos tongue cleaner": "nuestra marca mal escrita",
+    "zricezos tongue cleaner": "la marca mal escrita",
     "tung scraper": "«tongue» o Dr. Tung mal escrito. Vendió 4 en 9: el 1-12 entra en exacta a la manual a 0,70, sin negarla en la automática (semana 13, paso 7)",
     "tough scraper": "«tongue» mal escrito",
     "tounge scraper": "«tongue» mal escrito",
@@ -486,7 +486,7 @@ def pagina(frases, fichas, otros, por_semana, repetidas, p, extra) -> tuple[str,
                        key=lambda f: list(FAMILIAS).index(f))
     neg_exacta = sorted(t for t, (v, _) in clasif.items() if v == "Negativa exacta")
 
-    # Tabla: por clics y después gasto.
+    # Tabla: por clics y después por gasto.
     orden = sorted(frases.values(), key=lambda f: (-f["clics"], -f["gasto"], f["frase"]))
     filas_html = "\n".join(fila(f, *clasif[f["frase"]]) for f in orden)
     botones = ['<button type="button" data-f="todas" aria-pressed="true">Todas</button>'] + [
@@ -561,7 +561,7 @@ def pagina(frases, fichas, otros, por_semana, repetidas, p, extra) -> tuple[str,
 
 <div class="paso"><span class="n">1</span><div class="t">
 <h3>Cuándo</h3>
-<p>Martes 1-12. La caja 2 suma tres exactas nuevas de la semana 13. Pego la caja entera: Amazon avisa las que ya existen.</p>
+<p>Martes 1-12. La caja 2 suma tres exactas nuevas de la semana 13. Se pega la caja entera: Amazon avisa las que ya existen.</p>
 <p>Va junto con los pasos 1 y 3 de la <a href="reporte-campanas-zriceros-semana-13.html#pasos">semana 13</a> («for adults» vuelve a la automática, con freno).</p>
 </div></div>
 

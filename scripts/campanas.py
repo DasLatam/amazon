@@ -1,7 +1,7 @@
 #!/usr/bin/python3
 """Totales por campaña de cada informe de términos, y rastro de la manual exacta.
 
-Nació el 2026-10-20, cuando me pregunté si la campaña manual en exacta estaba
+Nació el 2026-10-20, con la duda de si la campaña manual en exacta estaba
 mal creada o si el informe la estaba dejando afuera. El informe de términos de
 búsqueda **sólo trae líneas de campañas que tuvieron algo** (clics, y desde la
 semana 7 una línea «(Other)» con las impresiones sin clic): una campaña sin

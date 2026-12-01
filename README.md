@@ -4,7 +4,7 @@
 (Zriceros, 3 raspadores de lengua con estuche, 1.000 unidades a $19,89), vendido
 por Saverstore LLC desde la cuenta de anunciante *lombardi company*.
 
-**Para quién:** para mí y para quien opere la cuenta de Seller Central. Es una bitácora de
+**Para quién:** para el titular de la cuenta de Seller Central y quien la opere. Es una bitácora de
 un caso real, no un producto del servidor.
 
 **Qué entra:**
@@ -20,7 +20,7 @@ un caso real, no un producto del servidor.
   qué logra cada una a 90 días, y costos y plazos de la marca en la USPTO.
 
 **Qué no entra:** operar la cuenta. Todo cambio en Seller Central o Campaign
-Manager lo hago yo, Ariel; las hojas los proponen con su paso a paso.
+Manager lo hace el titular de la cuenta; las hojas los proponen con su paso a paso.
 
 **Estado (2026-12-01):** trece semanas de campaña medidas. Semana 13 (24 al 30-11, Black Friday y Cyber
 Monday): 16 compras, ACoS 23,2%, +$63,22 (+$26,62 si todas usaron el cupón); acumulado 106 unidades, ACoS 47,9%,

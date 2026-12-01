@@ -1,8 +1,8 @@
 #!/usr/bin/python3
 """Registro de solicitudes de reseña: lee el CSV y lo resume en la hoja.
 
-Lo pedí el 2026-09-21: *«agreguemos solicitar la reseña a los que ya
-compraron (llevar el registro de a quienes se le solicito)»*. El botón
+Pedido del 2026-09-21: solicitar la reseña a los que ya compraron y llevar
+el registro de a quiénes se les solicitó. El botón
 «Solicitar una reseña» de Seller Central se habilita entre 5 y 30 días después
 de la entrega y **después desaparece**: sin registro, cada semana se vuelven a
 abrir los mismos pedidos sin saber cuáles ya se hicieron y los que se pasan de
