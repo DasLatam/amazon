@@ -4,7 +4,7 @@
 (Zriceros, 3 raspadores de lengua con estuche, 1.000 unidades a $19,89), vendido
 por Saverstore LLC desde la cuenta de anunciante *lombardi company*.
 
-**Para quién:** Ariel y quien opere la cuenta de Seller Central. Es una bitácora de
+**Para quién:** para mí y para quien opere la cuenta de Seller Central. Es una bitácora de
 un caso real, no un producto del servidor.
 
 **Qué entra:**
@@ -22,12 +22,12 @@ un caso real, no un producto del servidor.
 **Qué no entra:** operar la cuenta. Todo cambio en Seller Central o Campaign
 Manager lo hago yo, Ariel; las hojas los proponen con su paso a paso.
 
-**Estado (2026-11-24):** doce semanas de campaña medidas. Semana 12 (17 al 23-11, informe de
-producto anunciado, por campaña): 8 pedidos, 9 unidades, ACoS 53,5%, ROAS 1,87, −$14,79; acumulado 90
-unidades, ACoS 52,2%, −$123,96. Hoja v2 (más fina, pedido de Ariel): rangos de Wilson por
-campaña; la manual mejora (ACoS 74→83→55%) y convierte como la automática; plan graduado (pujas de la
-manual −10–15%, nada se pausa), criterio 100 clics/10 compras y paso a paso de los datos que faltan. Cupón del 10% visible en la ficha. 8
-calificaciones (4,8); BSR de la categoría #183.
+**Estado (2026-12-01):** trece semanas de campaña medidas. Semana 13 (24 al 30-11, Black Friday y Cyber
+Monday): 16 compras, ACoS 23,2%, +$63,22 (+$26,62 si todas usaron el cupón); acumulado 106 unidades, ACoS 47,9%,
+−$60,74. Un solo camino, en la hoja de la semana 13: «tongue scraper for adults» vuelve a la automática con freno
+($18 sin compra o 30 clics con menos de 4), ajuste de pujas por ubicación en las dos campañas, sustitutos y
+complementos a 0,43, la cola larga se queda en la automática, cupón medido en enero con y sin, presupuestos sin
+tocar y reseñas cada martes. 8 calificaciones (4,8); #138 en la categoría.
 
 **Dónde:** portal local `http://192.168.1.71:8089`, público en
 https://daslatam.github.io/amazon/ (repo `DasLatam/amazon`).

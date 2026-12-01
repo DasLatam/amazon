@@ -9,7 +9,7 @@ El <title> también sale de acá.
 El CSS de acá es la hoja común de todas: además del menú, fija el contenedor
 (ancho completo, 10–14 px de margen lateral, texto justificado) y pisa el
 `max-width` que cada hoja trae en su <style>, porque va después en el documento.
-Pedido de Ariel (2026-10-26): márgenes mínimos e iguales en todas las hojas.
+Regla del 2026-10-26: márgenes mínimos e iguales en todas las hojas.
 
 Es HTML estático y no JS a propósito: las hojas se ven en el portal :8089, en
 GitHub Pages y en https://192.168.1.71/reseñas, y desde esa página https un

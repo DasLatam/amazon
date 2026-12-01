@@ -1,6 +1,7 @@
 logs/
 __pycache__/
 datos/
-CLAUDE.md
-BITACORA.md
+*.md
+!README.md
 serve.py.bak-*
+scripts/control_voz.py
