@@ -121,7 +121,7 @@ EXACTAS = {
 
 # Las que se miran con más plata, no con negativas.
 OPORTUNIDADES = {
-    "tongue scraper for adults": "en la automática vendió 10 en 32 (CTR 0,7–1,9%); en la manual exacta, 5 en 74 (CTR 0,31–0,40%, −$63,29 en dos semanas). Pausada en la manual desde el 17-11 (74 clics, 5 compras, ACoS 109%)",
+    "tongue scraper for adults": "en la automática vendió 10 en 32 (en la búsqueda, 10 en 25); en la manual exacta, 5 en 74, 61 clics en páginas de producto. Pausada en la manual desde el 17-11; el 1-12 se archiva su negativa exacta en la automática y se queda ahí (semana 13, paso 1)",
     "tongue cleaner": "en la manual exacta desde el 4-11; $0,90 desde la semana 12",
 }
 NUCLEO = {
@@ -165,7 +165,7 @@ NOTAS_FRASE = {
 }
 
 NOTAS_SEMANA = {
-    13: "Black Friday y Cyber Monday, con cupón y presupuestos cambiados. 16 compras en 68 clics: «tongue scraper» 6 en 40 a $1,05; el resto, 10 en 28. Una compra es halo ($10,99, otro artículo de la marca). Una exacta nueva (tongue repierced). La semana 12 no tiene informe de términos.",
+    13: "Black Friday y Cyber Monday, con cupón y presupuestos cambiados. 16 compras en 68 clics: «tongue scraper» 6 en 40 a $1,05; el resto, 10 en 28. Una compra es halo ($10,99, otro artículo de la marca). Cuatro exactas nuevas. La semana 12 no tiene informe de términos. Grupo de frase de cuatro (tongue scraper, tongue scrapper, tung scraper, raspador de lengua) si la semana 14 da 12% o más.",
     11: "4 pedidos en 71 clics. «tongue scraper for adults» en la manual exacta: 2 en 36, CTR 0,31%. "
         "La automática no vendió (0 en 23). Las negativas de pasta, hilo y cepillo se ven desde el 15-11 "
         "(ninguna línea después del 14). «tongue scraper blue» (exacta de la semana 9) salió el 16-11: "
@@ -561,8 +561,8 @@ def pagina(frases, fichas, otros, por_semana, repetidas, p, extra) -> tuple[str,
 
 <div class="paso"><span class="n">1</span><div class="t">
 <h3>Cuándo</h3>
-<p>Ahora. La caja 2 suma cuatro exactas nuevas de la semana 11. Pegar la caja entera: «tongue scraper blue», de la semana 9, salió el 16-11.</p>
-<p>Va junto con el paso 1 de la <a href="reporte-campanas-zriceros-semana-11.html#pasos">semana 11</a> («for adults» vuelve a la automática).</p>
+<p>Martes 1-12. La caja 2 suma cuatro exactas nuevas de la semana 13. Pegar la caja entera: Amazon avisa las que ya existen.</p>
+<p>Va junto con los pasos 1 y 3 de la <a href="reporte-campanas-zriceros-semana-13.html#pasos">semana 13</a> («for adults» vuelve a la automática).</p>
 </div></div>
 
 <div class="paso"><span class="n">2</span><div class="t">
@@ -587,7 +587,8 @@ def pagina(frases, fichas, otros, por_semana, repetidas, p, extra) -> tuple[str,
 <p>Otra vez <em>Añadir palabras clave negativas</em> → <em>Negativa exacta</em>.</p>
 <p>Pegar la caja 2 → <em>Añadir</em> → <em>Guardar</em>.</p>
 <span class="et ok">Tiene que decir</span>
-<p>Las exactas de la caja, más las siete de la manual vieja, «tongue scraper» y «tongue cleaner». «tongue scraper for adults» ya no: se sacó en la semana 11, paso 1.</p>
+<p>Las exactas de la caja, más las siete de la manual vieja, «tongue scraper» y «tongue cleaner».</p>
+<p>«tongue scraper for adults» no: se archiva en la semana 13, paso 1.</p>
 <span class="et no">Si no está así</span>
 <p>Amazon avisa que una ya existe: seguir, no es un error.</p>
 </div></div>
@@ -596,7 +597,8 @@ def pagina(frases, fichas, otros, por_semana, repetidas, p, extra) -> tuple[str,
 <h3>Lo que no se agrega</h3>
 <p>Nada que no esté en las cajas.</p>
 <p>Nunca de frase <code>tongue scraper</code>, <code>electric</code>, <code>case</code> ni <code>kit</code> solas.</p>
-<p>Las pujas de la manual van en la <a href="reporte-campanas-zriceros-semana-13.html#pasos">semana 13</a>.</p>
+<p>Ni «tongue scraper for adults», ni <code>tongue scrapper</code>, <code>tung scraper</code> o <code>raspador de lengua</code>: son frases del grupo nuevo.</p>
+<p>El grupo de frase de la manual lleva las cajas 1 y 2 como negativas (<a href="reporte-campanas-zriceros-semana-13.html#pasos">semana 13, paso 8</a>).</p>
 </div></div>
 
 <div class="paso"><span class="n">6</span><div class="t">
