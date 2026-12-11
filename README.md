@@ -24,9 +24,9 @@ Manager lo hace el titular de la cuenta; las hojas los proponen con su paso a pa
 
 **Estado (2026-12-11):** catorce semanas de campaña medidas. Semana 14 (1 al 8-12, ocho días, con datos parciales:
 faltan el informe comercial y el de términos de búsqueda): 11 compras, ACoS 35,6%, +$23,06 antes del cupón; acumulado 117
-raspadores, ACoS 46,7%, −$37,68. El inventario del 10-12 muestra 1.837 unidades disponibles y 61 ventas en 30 días: no se
-repone. El plan de la hoja de la semana 14: tres etapas de 30 días, una apuesta por vez con tope de plata y corte (parte
+raspadores, ACoS 46,7%, −$37,68. Se compraron y llegaron a Amazon 1.000 unidades; quedan como máximo 883 (sin confirmar) y se vendieron 61 en 30 días:
+la reposición se decide el 9-03. El plan de la hoja de la semana 14: tres etapas de 30 días, una apuesta por vez con tope de plata y corte (parte
 superior de la búsqueda en diciembre, prueba de precio en enero) y decisión el 9-03-2027. 8 calificaciones (4,8); #138 en la categoría.
 
-**Dónde:** portal local `http://192.168.1.71:8089`, público en
+**Dónde:** todo se publica y se lee en un único lugar:
 https://daslatam.github.io/amazon/ (repo `DasLatam/amazon`).

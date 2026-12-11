@@ -35,6 +35,8 @@ SECCIONES = [
     ], 0),
     ("Plan", [
         ("estrategia-inversion-zriceros.html", "Inversión"),
+        ("estrategia-crecimiento-zriceros.html", "Crecimiento"),
+        ("paso-a-paso-zriceros.html", "Paso a paso"),
         ("estrategia-ppc-zriceros.html", "PPC"),
         ("resenas-zriceros.html", "Reseñas"),
     ], 0),
