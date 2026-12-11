@@ -1,7 +1,7 @@
 # amazon — Zriceros Tongue Scraper
 
 **Qué es:** la documentación del lanzamiento en Amazon USA del ASIN `B0H6QZGX56`
-(Zriceros, 3 raspadores de lengua con estuche, 1.000 unidades a $19,89), vendido
+(Zriceros, 3 raspadores de lengua con estuche, a $19,89), vendido
 por Saverstore LLC desde la cuenta de anunciante *lombardi company*.
 
 **Para quién:** para el titular de la cuenta de Seller Central y quien la opere. Es una bitácora de
@@ -22,12 +22,11 @@ un caso real, no un producto del servidor.
 **Qué no entra:** operar la cuenta. Todo cambio en Seller Central o Campaign
 Manager lo hace el titular de la cuenta; las hojas los proponen con su paso a paso.
 
-**Estado (2026-12-01):** trece semanas de campaña medidas. Semana 13 (24 al 30-11, Black Friday y Cyber
-Monday): 16 compras, ACoS 23,2%, +$63,22 (+$26,62 si todas usaron el cupón); acumulado 106 unidades, ACoS 47,9%,
-−$60,74. Un solo camino, en la hoja de la semana 13: «tongue scraper for adults» vuelve a la automática con freno
-($18 sin compra o 30 clics con menos de 4), ajuste de pujas por ubicación en las dos campañas, sustitutos y
-complementos a 0,43, la cola larga se queda en la automática, cupón medido en enero con y sin, presupuestos sin
-tocar y reseñas cada martes. 8 calificaciones (4,8); #138 en la categoría.
+**Estado (2026-12-11):** catorce semanas de campaña medidas. Semana 14 (1 al 8-12, ocho días, con datos parciales:
+faltan el informe comercial y el de términos de búsqueda): 11 compras, ACoS 35,6%, +$23,06 antes del cupón; acumulado 117
+raspadores, ACoS 46,7%, −$37,68. El inventario del 10-12 muestra 1.837 unidades disponibles y 61 ventas en 30 días: no se
+repone. El plan de la hoja de la semana 14: tres etapas de 30 días, una apuesta por vez con tope de plata y corte (parte
+superior de la búsqueda en diciembre, prueba de precio en enero) y decisión el 9-03-2027. 8 calificaciones (4,8); #138 en la categoría.
 
 **Dónde:** portal local `http://192.168.1.71:8089`, público en
 https://daslatam.github.io/amazon/ (repo `DasLatam/amazon`).
