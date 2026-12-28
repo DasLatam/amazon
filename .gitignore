@@ -5,3 +5,7 @@ datos/
 !README.md
 serve.py.bak-*
 scripts/control_voz.py
+
+# Fichas de especialista (2026-12-27): docs/ y copias de CLAUDE.md son internos, nunca al repo (el *.md no cubre CLAUDE.md.bak-*)
+docs/
+*.bak*
