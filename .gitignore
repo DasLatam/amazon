@@ -6,6 +6,6 @@ datos/
 serve.py.bak-*
 scripts/control_voz.py
 
-# Fichas de especialista (2026-12-27): docs/ y copias de CLAUDE.md son internos, nunca al repo (el *.md no cubre CLAUDE.md.bak-*)
+# Fichas de especialista (2026-12-27): docs/ y copias de las fichas internas son internos, nunca al repo (el *.md no cubre las fichas internas.bak-*)
 docs/
 *.bak*

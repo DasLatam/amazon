@@ -60,6 +60,7 @@ SECCIONES = [
         ("reporte-campanas-zriceros-semana-13.html", "Semana 13"),
         ("reporte-campanas-zriceros-semana-14.html", "Semana 14"),
         ("reporte-campanas-zriceros-semana-15.html", "Semana 15"),
+        ("reporte-campanas-zriceros-semana-16.html", "Semana 16"),
     ], -1),
 ]
 # Hojas que ya no existen y sólo redirigen a otra (para no romper enlaces viejos): no van en el menú.
