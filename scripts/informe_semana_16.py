@@ -270,3 +270,4 @@ semana 16 (15 – 22 dic 2026) · actualizado 2026-12-28</footer>
 ''')
 (R/'reporte-campanas-zriceros-semana-16.html').write_text(head+''.join(b), encoding='utf-8')
 print('escrito')
+import subprocess,sys; subprocess.run([sys.executable,"-I",str(R/"scripts"/"historico_semanas.py")],check=True)
