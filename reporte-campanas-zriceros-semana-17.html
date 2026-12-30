@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Semana 17 — Seguimiento de Ads · Zriceros en Amazon</title>
+<style>
+  body {
+    font-family: -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+    line-height: 1.6;
+    color: #232f3e;
+    background: #f7f7f7;
+  }
+  p, li { text-align: justify; hyphens: auto; }
+  h1 {
+    font-size: 23px;
+    border-bottom: 3px solid #ff9900;
+    padding-bottom: 8px;
+  }
+  h2 {
+    font-size: 16px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    color: #555;
+    margin-top: 44px;
+    border-left: 4px solid #ff9900;
+    padding-left: 10px;
+  }
+  h2 .num { color: #ff9900; margin-right: 6px; }
+  .meta { font-size: 13px; color: #888; margin-bottom: 4px; text-align: left; }
+  .card {
+    background: #fff;
+    border: 1px solid #e0e0e0;
+    border-radius: 8px;
+    padding: 20px 24px;
+    margin-top: 12px;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.06);
+  }
+  .tabla { overflow-x: auto; }
+  table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+  table th, table td { border: 1px solid #e0e0e0; padding: 8px 10px; text-align: left; vertical-align: top; }
+  table th { background: #f0f0f0; }
+  td.num, th.num { text-align: right; white-space: nowrap; }
+  .warn { color: #c40000; font-weight: 600; }
+  .ok { color: #067d62; font-weight: 600; }
+  .tbd { color: #946200; font-style: italic; }
+  .summary { background: #eef6ff; border: 1px solid #c9e2ff; }
+  .card > h2:first-child { margin-top: 0; }
+  .summary h2 { border-left-color: #0a5cb8; color: #0a5cb8; }
+  .tips { background: #fff8ec; border: 1px solid #ffe2a8; }
+  .tips h2 { border-left-color: #cc8400; color: #8a5b00; }
+  .critique { background: #fff0ee; border: 1px solid #ffc9c0; }
+  .critique h2 { border-left-color: #c40000; color: #a30000; }
+  .semanas { font-size: 14px; margin: 10px 0 0; }
+  .semanas a, .semanas strong { margin-right: 10px; }
+  .kpis { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-top: 16px; }
+  .kpi { background: #fff; border: 1px solid #e0e0e0; border-radius: 8px; padding: 16px; text-align: center; }
+  .kpi .big { font-size: 26px; font-weight: 700; color: #0a5cb8; display: block; }
+  .kpi .lbl { font-size: 12px; color: #777; text-transform: uppercase; letter-spacing: .4px; margin-top: 4px; display: block; }
+  .kpi .sub { font-size: 12px; color: #999; display: block; margin-top: 2px; }
+  .pos { color: #067d62; }
+  .neg { color: #c40000; }
+  .row-total td { background: #eef6ff; font-weight: 700; }
+  .row-mal td { background: #fff5f3; }
+  .row-bien td { background: #ecf9f1; }
+  .formula { font-size: 17px; text-align: center; margin: 18px 0; }
+  footer { margin-top: 50px; font-size: 12px; color: #999; text-align: center; }
+  ol.pasos { counter-reset: paso; list-style: none; padding: 0; margin: 18px 0 0; }
+  ol.pasos > li { counter-increment: paso; position: relative;
+    margin: 0 0 22px; padding: 14px 16px 16px 52px; background: #fff;
+    border: 1px solid #ffe2a8; border-radius: 8px; }
+  ol.pasos > li::before { content: counter(paso); position: absolute; left: 14px; top: 14px;
+    width: 26px; height: 26px; border-radius: 50%; background: #cc8400; color: #fff;
+    font-weight: 700; font-size: 14px; text-align: center; line-height: 26px; }
+  .p-tit { display: block; font-size: 15.5px; font-weight: 700; color: #232f3e; }
+  .p-tag { display: block; font-size: 11.5px; color: #8a5b00; text-transform: uppercase;
+    letter-spacing: .4px; margin: 2px 0 10px; }
+  .etq { display: inline-block; font-size: 11px; font-weight: 700; text-transform: uppercase;
+    letter-spacing: .4px; padding: 2px 8px; border-radius: 10px; margin-left: 8px; vertical-align: 2px; }
+  .etq-crec { background: #067d62; color: #fff; }
+  .etq-ahorro { background: #e7ecf2; color: #232f3e; }
+  .etq-med { background: #f3f4f6; color: #555; }
+  ol.pasos > li.p-crec { border-color: #9fd9c3; }
+  ol.pasos > li.p-crec::before { background: #067d62; }
+  table.p-tab { margin: 0; font-size: 13.5px; }
+  table.p-tab > tbody > tr > th { width: 150px; background: #fffaf0; font-size: 12.5px;
+    color: #8a5b00; vertical-align: top; text-align: left; }
+  table.p-tab ul, table.p-tab ol { margin: 0; padding-left: 20px; }
+  table.p-mini { margin: 6px 0 0; font-size: 12.5px; }
+  table.p-mini th { background: #f5f5f5; }
+  ol.pasos code { background: #f3f4f6; padding: 1px 5px; border-radius: 4px; font-size: 12.5px; }
+  .p-registro { margin-top: 12px; padding: 10px 12px; background: #fffaf0;
+    border: 1px dashed #ffd27f; border-radius: 6px; }
+  .p-registro table.p-mini { margin: 0; }
+  .p-registro table.p-mini th { width: 60%; background: transparent; font-weight: 400; }
+  .p-registro p.meta { margin: 8px 0 0; }
+  @media (max-width: 640px) {
+    .kpis { grid-template-columns: repeat(2, 1fr); }
+    ol.pasos > li { padding-left: 16px; }
+    ol.pasos > li::before { position: static; display: inline-block; margin-right: 8px; }
+    table.p-tab > tbody > tr > th { width: auto; }
+  }
+  .img-par { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 12px; }
+  .img-par figure { margin: 0; }
+  .img-par img, figure.sim img { width: 100%; height: auto; border: 1px solid #e0e0e0; border-radius: 6px; background: #fff; }
+  figure.sim { margin: 14px 0 0; }
+  figcaption { font-size: 12.5px; color: #777; margin-top: 4px; text-align: left; }
+  .brief { display: grid; grid-template-columns: 220px 1fr; gap: 20px; align-items: start; margin-top: 12px; }
+  @media (max-width: 640px) {
+    .img-par, .brief { grid-template-columns: 1fr; }
+  }
+  ol.clic { margin: 0; padding-left: 22px; }
+  ol.clic > li { margin: 0 0 8px; }
+  .ver { display: block; color: #067d62; font-size: 12.5px; margin-top: 3px; }
+  .ojo { display: block; color: #c40000; font-size: 12.5px; margin-top: 3px; }
+  p.ojo { font-size: 13px; }
+  .antes { background: #fff; border: 1px solid #ffe2a8; border-radius: 8px; padding: 12px 16px; margin: 14px 0; }
+  .antes > p:first-child { margin-top: 0; }
+  .galeria { display: grid; grid-template-columns: repeat(5, 1fr); gap: 10px; margin-top: 12px; }
+  @media (max-width: 640px) { .galeria { grid-template-columns: repeat(2, 1fr); } }
+  pre.copiar { background: #f3f4f6; border-radius: 6px; padding: 8px 12px; font-size: 13px; margin: 6px 0; white-space: pre-wrap; }
+  .graf-box { overflow-x: auto; }
+  .graf { width: 100%; min-width: 640px; height: auto; display: block; margin-top: 10px; }
+  .graf text { font-family: -apple-system, Segoe UI, Roboto, Arial, sans-serif; }
+  .graf rect.b:hover { opacity: .75; }
+</style>
+</head>
+<body>
+<!-- menu -->
+<style>html body{max-width:none;margin:0;padding:10px 14px 32px;box-sizing:border-box}
+html body p,html body li,html body p[class]{text-align:justify;hyphens:auto}
+html body img{max-width:100%;height:auto}
+.zm{position:sticky;top:0;z-index:50;margin:0 0 26px;border-radius:10px;overflow:hidden;
+  box-shadow:0 2px 10px rgba(0,0,0,.18);font:14px/1.3 -apple-system,Segoe UI,Roboto,Arial,sans-serif}
+.zm a{text-decoration:none;white-space:nowrap}
+.zm-f1{display:flex;flex-wrap:wrap;align-items:center;gap:4px;background:#232f3e;padding:7px 10px}
+.zm-f1 a{color:#fff;padding:7px 13px;border-radius:6px}
+.zm-f1 a:hover{background:rgba(255,255,255,.14)}
+.zm-f1 .zm-marca{font-weight:700;margin-right:8px}
+.zm-f1 .zm-aqui{background:#37475a;box-shadow:inset 0 -3px 0 #ff9900;font-weight:700}
+.zm-f2{display:flex;flex-wrap:wrap;align-items:center;gap:4px;background:#37475a;padding:6px 10px}
+.zm-f2 .zm-rot{color:#b8c4cf;font-size:12px;padding:0 6px 0 3px}
+.zm-f2 a{color:#e8edf2;padding:5px 11px;border-radius:6px}
+.zm-f2 a:hover{background:rgba(255,255,255,.14)}
+.zm-f2 a[aria-current]{background:#ff9900;color:#232f3e;font-weight:700}
+.zp{display:flex;flex-wrap:wrap;gap:12px;margin:48px 0 0;padding-top:18px;border-top:1px solid #e0e0e0}
+.zp a{flex:0 1 46%;text-decoration:none;color:#007185;background:#fff;border:1px solid #e0e0e0;
+  border-radius:8px;padding:10px 14px;font-size:15px;font-weight:600}
+.zp a:hover{border-color:#ff9900}
+.zp small{display:block;color:#888;font-size:11px;font-weight:400;text-transform:uppercase;letter-spacing:.4px}
+.zp .zp-sig{margin-left:auto;text-align:right}
+@media (max-width:640px){
+  .zm{position:static}
+  .zp a{flex:1 1 100%}
+  table{display:block;max-width:100%;overflow-x:auto}
+}</style>
+<nav class="zm" aria-label="Hojas del proyecto"><div class="zm-f1"><a href="index.html" class="zm-marca">Zriceros en Amazon</a><a href="listing-zriceros-tongue-scraper.html" title="Listing, Competencia">Producto</a><a href="estrategia-inversion-zriceros.html" title="Inversión, Crecimiento, Paso a paso, Precio enero, PPC, Reseñas">Plan</a><a href="reporte-campanas-zriceros-semana-17.html" class="zm-aqui" title="Campaña manual, Frases, Presupuesto, Semana 1, Semana 2, Semana 3, Semana 4, Semana 5, Semana 6, Semana 7, Semana 8, Semana 9, Semana 10, Semana 11, Semana 12, Semana 13, Semana 14, Semana 15, Semana 16, Semana 17">Seguimiento de Ads</a></div><div class="zm-f2"><span class="zm-rot">Seguimiento de Ads ›</span><a href="diagnostico-campana-manual.html">Campaña manual</a><a href="frases-zriceros.html">Frases</a><a href="presupuesto-zriceros.html">Presupuesto</a><a href="reporte-campanas-zriceros.html">Semana 1</a><a href="reporte-campanas-zriceros-semana-2.html">Semana 2</a><a href="reporte-campanas-zriceros-semana-3.html">Semana 3</a><a href="reporte-campanas-zriceros-semana-4.html">Semana 4</a><a href="reporte-campanas-zriceros-semana-5.html">Semana 5</a><a href="reporte-campanas-zriceros-semana-6.html">Semana 6</a><a href="reporte-campanas-zriceros-semana-7.html">Semana 7</a><a href="reporte-campanas-zriceros-semana-8.html">Semana 8</a><a href="reporte-campanas-zriceros-semana-9.html">Semana 9</a><a href="reporte-campanas-zriceros-semana-10.html">Semana 10</a><a href="reporte-campanas-zriceros-semana-11.html">Semana 11</a><a href="reporte-campanas-zriceros-semana-12.html">Semana 12</a><a href="reporte-campanas-zriceros-semana-13.html">Semana 13</a><a href="reporte-campanas-zriceros-semana-14.html">Semana 14</a><a href="reporte-campanas-zriceros-semana-15.html">Semana 15</a><a href="reporte-campanas-zriceros-semana-16.html">Semana 16</a><a href="reporte-campanas-zriceros-semana-17.html" aria-current="page">Semana 17</a></div></nav>
+<!-- /menu -->
+
+<h1>Zriceros Tongue Scraper &mdash; Avances de Amazon Ads</h1>
+<p class="meta">ASIN: B0H6QZGX56 &middot; cuenta: lombardi company &middot; $19,89 &middot; semana 17 &middot; actualizado el 30-12-2026</p>
+<p class="meta"><strong>Esta hoja es la de la semana 17</strong>: resultados, qué rinde, qué pierde, promoción, margen y qué hacer.
+Plan y reglas: <a href="estrategia-crecimiento-zriceros.html">estrategia de crecimiento</a>,
+<a href="paso-a-paso-zriceros.html">paso a paso</a>, <a href="reporte-campanas-zriceros-semana-14.html#decisiones">decisiones de la semana 14</a>.</p>
+
+<style>
+  .parcial { background:#fff8ec; border:1px solid #ffd27f; border-radius:8px; padding:12px 16px; margin:14px 0; }
+  .parcial p { margin:4px 0; }
+  @media (max-width: 760px) {
+    html body table.tarj, table.tarj tbody, table.tarj tr, table.tarj td { display:block; width:auto; }
+    html body table.tarj { overflow:visible; border:0; }
+    table.tarj tr.cab { display:none; }
+    table.tarj tr { background:#fff; border:1px solid #d5d9d9; border-radius:8px; margin:0 0 12px; padding:6px 0; }
+    table.tarj td { border:0; padding:5px 12px; text-align:left; white-space:normal; }
+    table.tarj td::before { content:attr(data-t); display:block; font-size:11px; font-weight:700; text-transform:uppercase; letter-spacing:.4px; color:#8a5b00; }
+    table.tarj td:first-child { font-size:15px; border-bottom:1px solid #eee; padding-bottom:8px; margin-bottom:2px; }
+    table.tarj td:first-child::before { content:none; }
+  }
+</style>
+
+<h2><span class="num">1.</span> Resumen en cifras &mdash; 22 al 29 de diciembre de 2026</h2>
+<div class="kpis">
+  <div class="kpi"><span class="big">$655,37</span><span class="lbl">Ventas por anuncios</span><span class="sub">33 compras, 33 raspadores &middot; semana 16: $457,47 (+43,3%)</span></div>
+  <div class="kpi"><span class="big">$205,83</span><span class="lbl">Gasto en anuncios, 8 días</span><span class="sub">semana 16: $147,84 (+39,2%) &middot; $25,73 por día</span></div>
+  <div class="kpi"><span class="big">31,4%</span><span class="lbl">ACoS</span><span class="sub">ROAS 3,18 &middot; semana 16: 32,3% &middot; equilibrio 55,7%</span></div>
+  <div class="kpi"><span class="big pos">+$159,81</span><span class="lbl">Neto de los anuncios</span><span class="sub">antes del cupón &middot; semana 16: +$107,00</span></div>
+</div>
+
+<div class="parcial" id="parcial">
+<p><strong>Qué mide cada fuente.</strong> Anuncios: informes de segmentación y de ubicación del 22 al 29-12 (bajados el 30-12; ocho días). Los dos coinciden en 188 clics, $205,83, 33 compras y $655,37. El 22-12 también cuenta en la <a href="reporte-campanas-zriceros-semana-16.html">semana 16</a>: no se puede partir por día. El informe de producto anunciado que llegó cubre <strong>sólo el 30-12</strong> (un día, incompleto: 1.236 impresiones, 7 clics, $8,29, 1 compra de $19,89) y no entra en los totales. Posición sin anuncio de «tongue cleaner»: puesto 200, quinta página (dato del 30-12, sin captura). <span class="tbd">Sin dato nuevo</span>: términos de búsqueda y calificaciones.</p>
+</div>
+
+<div class="card summary" id="resumen">
+<h2>Resumen</h2>
+<ol>
+<li><strong>Semana récord de la serie, con ACoS parecido</strong>: $655,37 vendidos (+43,3%) con $205,83 de gasto (+39,2%); el ACoS bajó apenas, de 32,3% a 31,4%, y el neto subió de +$107,00 a <strong>+$159,81</strong> con costo de $1,72 por unidad.</li>
+<li><strong>Más clics y mejor conversión</strong>: 188 clics (+37,2%) y 33 compras (+50,0%); conversión 17,6% (rango 13% a 24%) contra 16,1% la semana 16.</li>
+<li><strong>«tongue scraper» exacta, a $0,85, vendió 29 de las 33 compras</strong> ($575,81 con $162,26): ACoS 28,2%, conversión 19,5%. El clic pasó de $1,05 a $1,09; la suba de puja se nota y sigue rindiendo.</li>
+<li><strong>Parte superior de la búsqueda empata, no gana</strong>: 16 clics, $22,26, 2 compras, ACoS 56% (equilibrio 55,7%). Las páginas de producto dieron 4 compras con 13 clics ($10,13).</li>
+<li><strong>Gasto muy sobre el tope</strong>: &asymp;$180 por siete días contra el tope de $110. Dos semanas sumadas el ACoS es 31,8% (menor a 33%, el 22-12 cuenta dos veces): rinde, pero el tope no se respeta.</li>
+<li><strong>Panel de Seller del 30-12</strong>: promoción del 10% con presupuesto agotado ($93,53 de $100; 47 canjes, $841,30 vendidos); ventas totales de 30 días $2.292,00 con 131 unidades; disponible 1.726 (1.802 al 15-12).</li>
+</ol>
+</div>
+
+<h2><span class="num">2.</span> Cifras de la semana, lado a lado</h2>
+<div class="card tabla">
+<table class="tarj">
+<tr class="cab"><th></th><th>Semana 15 (8 al 15-12)</th><th>Semana 16 (15 al 22-12)</th><th>Semana 17 (22 al 29-12)</th></tr>
+<tr><td>Gasto</td><td data-t="Semana 15 (8 al 15-12)">$111,93</td><td data-t="Semana 16 (15 al 22-12)">$147,84</td><td data-t="Semana 17 (22 al 29-12)"><strong>$205,83</strong> (+39,2%)</td></tr>
+<tr><td>Clics</td><td data-t="Semana 15 (8 al 15-12)">108</td><td data-t="Semana 16 (15 al 22-12)">137</td><td data-t="Semana 17 (22 al 29-12)"><strong>188</strong> (+37,2%)</td></tr>
+<tr><td>CPC</td><td data-t="Semana 15 (8 al 15-12)">$1,04</td><td data-t="Semana 16 (15 al 22-12)">$1,08</td><td data-t="Semana 17 (22 al 29-12)"><strong>$1,09</strong> (+1,5%)</td></tr>
+<tr><td>Compras</td><td data-t="Semana 15 (8 al 15-12)">24</td><td data-t="Semana 16 (15 al 22-12)">22</td><td data-t="Semana 17 (22 al 29-12)"><strong>33</strong> (+50,0%)</td></tr>
+<tr><td>Conversión</td><td data-t="Semana 15 (8 al 15-12)">22,2%</td><td data-t="Semana 16 (15 al 22-12)">16,1%</td><td data-t="Semana 17 (22 al 29-12)"><strong>17,6%</strong> (13% a 24%)</td></tr>
+<tr><td>Ventas por anuncios</td><td data-t="Semana 15 (8 al 15-12)">$477,36</td><td data-t="Semana 16 (15 al 22-12)">$457,47</td><td data-t="Semana 17 (22 al 29-12)"><strong>$655,37</strong> (+43,3%)</td></tr>
+<tr><td>ACoS</td><td data-t="Semana 15 (8 al 15-12)">23,4%</td><td data-t="Semana 16 (15 al 22-12)">32,3%</td><td data-t="Semana 17 (22 al 29-12)"><strong>31,4%</strong></td></tr>
+<tr><td>Neto de anuncios</td><td data-t="Semana 15 (8 al 15-12)">+$153,99</td><td data-t="Semana 16 (15 al 22-12)">+$107,00</td><td data-t="Semana 17 (22 al 29-12)"><strong>+$159,81</strong> (+49,4%)</td></tr>
+<tr><td>Impresiones</td><td data-t="Semana 15 (8 al 15-12)">20.022</td><td data-t="Semana 16 (15 al 22-12)">16.813</td><td data-t="Semana 17 (22 al 29-12)"><strong>21.223</strong> (+26,2%; CTR 0,89%)</td></tr>
+</table>
+<details class="nota"><summary>Márgenes de error y coincidencias a tener en cuenta</summary>
+<p class="meta">Neto = raspadores (33) &times; $11,08 &minus; gasto. Son ocho días (la semana 16 también): por siete días, &asymp;$180 de gasto. Rango de conversión: Wilson 95%; con 188 clics, dos compras más o menos mueven la conversión unos 1,5 puntos. La fila de parte superior de la búsqueda trae las mismas impresiones, clics y compras que la semana 16 (161, 16 y 2) con distinto gasto; como el 22-12 está en ambos informes, conviene confirmar con el informe del martes 5-01. Los dos informes de la semana cuadran entre sí en todo.</p>
+</details>
+</div>
+
+<h2 id="rinde"><span class="num">3.</span> Qué campaña y qué palabra rinde</h2>
+<div class="card tabla">
+<table class="tarj">
+<tr class="cab"><th>Campaña</th><th>Gasto</th><th>Clics</th><th>Compras</th><th>Ventas</th><th>ACoS</th></tr>
+<tr><td>Manual exacta</td><td data-t="Gasto">$179,08</td><td data-t="Clics">164</td><td data-t="Compras">30 (18,3%)</td><td data-t="Ventas">$595,70</td><td data-t="ACoS">30,1%</td></tr>
+<tr><td>Automática</td><td data-t="Gasto">$26,75</td><td data-t="Clics">24</td><td data-t="Compras">3 (12,5%)</td><td data-t="Ventas">$59,67</td><td data-t="ACoS">44,8%</td></tr>
+<tr class="row-total"><td>Total</td><td data-t="Gasto">$205,83</td><td data-t="Clics">188</td><td data-t="Compras">33</td><td data-t="Ventas">$655,37</td><td data-t="ACoS">31,4%</td></tr>
+</table>
+<h3>Las palabras</h3>
+<table class="tarj">
+<tr class="cab"><th>Palabra</th><th>Puja</th><th>Impresiones</th><th>Clics</th><th>Gasto</th><th>Compras</th><th>Ventas</th><th>ACoS</th></tr>
+<tr><td><strong>tongue scraper</strong> (exacta)</td><td data-t="Puja">$0,85</td><td data-t="Impresiones">18.222</td><td data-t="Clics">149</td><td data-t="Gasto">$162,26</td><td data-t="Compras">29 (19,5%)</td><td data-t="Ventas">$575,81</td><td data-t="ACoS"><span class="pos">28,2%</span></td></tr>
+<tr><td>tongue scraper black</td><td data-t="Puja">$0,70</td><td data-t="Impresiones">37</td><td data-t="Clics">7</td><td data-t="Gasto">$8,99</td><td data-t="Compras">1</td><td data-t="Ventas">$19,89</td><td data-t="ACoS">45,2%</td></tr>
+<tr><td>tongue scraper with case</td><td data-t="Puja">$0,70</td><td data-t="Impresiones">351</td><td data-t="Clics">3</td><td data-t="Gasto">$3,00</td><td data-t="Compras">0</td><td data-t="Ventas">&mdash;</td><td data-t="ACoS">&mdash;</td></tr>
+<tr><td>tongue cleaner</td><td data-t="Puja">$0,63</td><td data-t="Impresiones">165</td><td data-t="Clics">2</td><td data-t="Gasto">$1,80</td><td data-t="Compras">0</td><td data-t="Ventas">&mdash;</td><td data-t="ACoS">&mdash;</td></tr>
+<tr><td>tongue scraper stainless steel</td><td data-t="Puja">$0,70</td><td data-t="Impresiones">82</td><td data-t="Clics">0</td><td data-t="Gasto">$0,00</td><td data-t="Compras">0</td><td data-t="Ventas">&mdash;</td><td data-t="ACoS">&mdash;</td></tr>
+<tr><td>tung scraper</td><td data-t="Puja">$0,70</td><td data-t="Impresiones">239</td><td data-t="Clics">1</td><td data-t="Gasto">$1,00</td><td data-t="Compras">0</td><td data-t="Ventas">&mdash;</td><td data-t="ACoS">&mdash;</td></tr>
+<tr><td>tongue brush</td><td data-t="Puja">$0,70</td><td data-t="Impresiones">107</td><td data-t="Clics">1</td><td data-t="Gasto">$0,70</td><td data-t="Compras">0</td><td data-t="Ventas">&mdash;</td><td data-t="ACoS">&mdash;</td></tr>
+<tr><td>loose-match</td><td data-t="Puja">$0,70</td><td data-t="Impresiones">1.392</td><td data-t="Clics">18</td><td data-t="Gasto">$19,91</td><td data-t="Compras">3</td><td data-t="Ventas">$59,67</td><td data-t="ACoS">33,4%</td></tr>
+<tr><td>close-match</td><td data-t="Puja">$0,80</td><td data-t="Impresiones">385</td><td data-t="Clics">6</td><td data-t="Gasto">$6,84</td><td data-t="Compras">0</td><td data-t="Ventas">&mdash;</td><td data-t="ACoS">&mdash;</td></tr>
+</table>
+<details class="nota"><summary>Detalle de las palabras con poco volumen</summary>
+<p class="meta">Informe de segmentación, 22 al 29-12. «tongue scraper» es 149 de los 164 clics de la manual y 29 de sus 30 compras. Cada clic deja &asymp;$2,16 de ganancia bruta esperada (19,5% &times; $11,08; $1,54 con el piso del rango, 14%) y cuesta $1,09. Las otras exactas juntan 15 clics, $16,82 y 1 compra. «tongue scrapper», «raspador de lengua», «tongue scraper travel» y «dr tung» no tuvieron clics; «tongue brush», «tung scraper» y «raspalenguas», uno cada una. Con tan pocos clics no se concluye nada de ellas.</p>
+</details>
+</div>
+
+<h2 id="ubicacion"><span class="num">4.</span> Emplazamientos: dónde salió el anuncio</h2>
+<div class="card tabla">
+<table class="tarj">
+<tr class="cab"><th>Ubicación</th><th>Impresiones</th><th>Clics</th><th>Gasto</th><th>CPC</th><th>Compras</th><th>ACoS</th><th>Semana 16</th></tr>
+<tr><td>Parte superior de la búsqueda</td><td data-t="Impresiones">165</td><td data-t="Clics">16</td><td data-t="Gasto">$22,26</td><td data-t="CPC">$1,39</td><td data-t="Compras">2</td><td data-t="ACoS">56%</td><td data-t="Semana 16">16 clics, $20,30, 2 compras</td></tr>
+<tr><td>Resto de la búsqueda</td><td data-t="Impresiones">15.519</td><td data-t="Clics">159</td><td data-t="Gasto">$173,44</td><td data-t="CPC">$1,09</td><td data-t="Compras">27</td><td data-t="ACoS">32%</td><td data-t="Semana 16">118 clics, $125,32, 19 compras</td></tr>
+<tr><td>Páginas de producto</td><td data-t="Impresiones">5.515</td><td data-t="Clics">13</td><td data-t="Gasto">$10,13</td><td data-t="CPC">$0,78</td><td data-t="Compras">4</td><td data-t="ACoS">13%</td><td data-t="Semana 16">3 clics, $2,22, 1 compras</td></tr>
+<tr><td>Fuera de Amazon</td><td data-t="Impresiones">24</td><td data-t="Clics">0</td><td data-t="Gasto">$0,00</td><td data-t="CPC">&mdash;</td><td data-t="Compras">0</td><td data-t="ACoS">&mdash;</td><td data-t="Semana 16">0 clics, $0,00, 0 compras</td></tr>
+</table>
+<p class="meta">Informe de ubicación, 22 al 29-12, las dos campañas sumadas. Las compras vienen en filas aparte, sin clics: no se calcula conversión por ubicación. El resto de la búsqueda concentra el 84% del gasto y 27 de 33 compras. Las páginas de producto cuestan $0,78 por clic y dieron 4 compras con 13 clics; es poca muestra, pero es la ubicación más barata y la semana pasada dio 1 compra con 3 clics.</p>
+</div>
+
+<h2 id="promo"><span class="num">5.</span> Seller Central del 30-12: promoción, productos y posición</h2>
+<div class="card tabla">
+<table class="tarj">
+<tr class="cab"><th>Dato</th><th>Valor</th><th>Fuente</th></tr>
+<tr><td>Promoción «10% on zriceros»</td><td data-t="Valor">Estado «Presupuesto agotado»; 4-12 al 1-01-2027; <strong>47 canjes</strong>, 85 activaciones, $841,30 de ventas; presupuesto usado $93,53 de $100</td><td data-t="Fuente">Gestión de promociones (captura del 30-12). El 15-12 eran 19 canjes</td></tr>
+<tr><td>Producto activo</td><td data-t="Valor">Ventas de 30 días <strong>$2.292,00</strong>, 131 unidades; precio $19,89 con oferta destacada; tarifas $7,09 (logística $4,11); precio para empresas $18,89</td><td data-t="Fuente">Gestionar productos (captura del 30-12)</td></tr>
+<tr><td>Inventario</td><td data-t="Valor"><strong>1.726</strong> disponibles, 0 enviados a Amazon</td><td data-t="Fuente">Gestionar productos; 1.802 al 15-12 (&minus;76 en 15 días)</td></tr>
+<tr><td>Otra ficha</td><td data-t="Valor">Inactiva («Corregir»), precio $10,99, sin stock ni ventas</td><td data-t="Fuente">Gestionar productos; creada el 3-04-2026</td></tr>
+<tr><td>Posición sin anuncio</td><td data-t="Valor">«tongue cleaner»: <strong>puesto 200, quinta página</strong></td><td data-t="Fuente">Medición del 30-12 (sin captura). Última de «tongue scraper»: puesto 90, página 2 (15-12)</td></tr>
+</table>
+<details class="nota"><summary>Cómo leer estos datos</summary>
+<p class="meta">Con el presupuesto agotado, las ventas nuevas ya no llevan el descuento del cupón: valen los $11,08 por unidad (con cupón, $8,64). Las ventas de 30 días ($2.292,00 por 131 unidades, &asymp;$17,50 cada una) incluyen cupones y todas las vías, no sólo anuncios. Los 76 raspadores menos en 15 días superan las 56 unidades vendidas por anuncios en las semanas 16 y 17 (23 y 33): el resto serían ventas sin anuncio, a confirmar con el informe comercial. «tongue cleaner» es otra palabra que «tongue scraper»: el puesto 200 no es comparable con el 90 anterior; la palabra «tongue cleaner» exacta casi no recibe clics (2 en la semana).</p>
+</details>
+</div>
+
+<h2 id="margen"><span class="num">6.</span> Margen y neto</h2>
+<div class="card tabla">
+<table class="tarj">
+<tr class="cab"><th>Concepto</th><th>Cuenta</th><th>Resultado</th></tr>
+<tr><td>Ganancia por unidad antes de publicidad</td><td data-t="Cuenta">$19,89 &minus; $7,09 &minus; $1,72</td><td data-t="Resultado"><strong>$11,08</strong> (55,7%)</td></tr>
+<tr><td><strong>Anuncios, a precio de lista</strong></td><td data-t="Cuenta">33 &times; $11,08 &minus; $205,83</td><td data-t="Resultado" class="pos"><strong>+$159,81</strong></td></tr>
+<tr><td>Anuncios, todas con cupón</td><td data-t="Cuenta">33 &times; $8,64 &minus; $205,83</td><td data-t="Resultado" class="pos">+$79,29</td></tr>
+</table>
+<p class="meta">Semana 16 con el mismo cálculo: 23 &times; $11,08 &minus; $147,84 = +$107,00. La suba de +$52,81 sale de 10 raspadores más con $57,99 más de gasto. Ventas totales de la semana: <span class="tbd">sin confirmar</span> (no llegó el informe comercial).</p>
+</div>
+
+<h2 id="pasos"><span class="num">7.</span> Qué hacer la semana 18: tres recomendaciones</h2>
+<div class="card tips">
+<p>Pujas vigentes que no cambian: «tongue scraper» exacta $0,85, loose-match $0,70, demás exactas $0,70. El gasto fue &asymp;$180 por siete días con ACoS 31,4%: se sostiene mientras las dos semanas sumadas den menos de 33%; no se sube ninguna puja más hasta confirmar la semana 18.</p>
+<ol class="pasos">
+<li class="p-crec"><span class="p-tit">Palabras: «tongue cleaner» exacta de $0,63 a $0,70 <span class="etq etq-crec">Crecer</span></span>
+<span class="p-tag">2 min · hoy 30-12</span>
+<table class="p-tab">
+<tr><th>Dónde</th><td>advertising.amazon.com &rarr; <em>Campañas</em> &rarr; <strong>MANUAL EXACTA - 11/4/2026 - ZRICEROS</strong> &rarr; <em>Segmentación</em> &rarr; fila «tongue cleaner» (exacta) &rarr; puja.</td></tr>
+<tr><th>Qué poner</th><td>0,70 (+11%), igual que las demás exactas. Hoy tiene 165 impresiones, 2 clics, 0 compras y la posición sin anuncio de esa palabra es el puesto 200: la puja baja la deja casi sin salir. Se deja «tongue scraper black» ($0,70): 7 clics, 1 compra, CTR 18,9%.</td></tr>
+<tr><th>Resultado esperado</th><td>Entre 3 y 5 clics más por semana en una palabra que ya describe el producto. Gasto máximo de la prueba: $8.</td></tr>
+<tr><th>Cómo y cuándo se mide</th><td>Informe de segmentación del martes 5-01: clics, compras y CPC de esa fila.</td></tr>
+<tr><th>Qué cambia la decisión</th><td><strong>Freno:</strong> vuelve a $0,63 si junta $8 sin compra. Si vende una vez con ACoS menor a 33%, queda en $0,70.</td></tr>
+</table></li>
+
+<li><span class="p-tit">Pujas: close-match de la automática de $0,80 a $0,70 <span class="etq etq-ahorro">Cortar gasto</span></span>
+<span class="p-tag">2 min · hoy 30-12</span>
+<table class="p-tab">
+<tr><th>Dónde</th><td>advertising.amazon.com &rarr; <em>Campañas</em> &rarr; <strong>Campaña - 9/1/2026 automatica</strong> &rarr; grupo <em>Grupo RASPADOR</em> &rarr; <em>Segmentación</em> &rarr; fila «close-match» &rarr; puja.</td></tr>
+<tr><th>Qué poner</th><td>0,70 (&minus;12,5%), como ya quedó loose-match. Close-match juntó 6 clics, $6,84 y 0 compras (CPC $1,14). Loose-match (18 clics, $19,91, 3 compras, ACoS 33%) se queda: dejó de ser la pérdida de las semanas anteriores.</td></tr>
+<tr><th>Resultado esperado</th><td>Ahorra &asymp;$0,85 por semana sin perder el descubrimiento; con 6 clics no se pausa. «tongue scraper» exacta queda en $0,85 y no se sube.</td></tr>
+<tr><th>Cómo y cuándo se mide</th><td>Informe de segmentación del martes 5-01: clics y compras de close-match.</td></tr>
+<tr><th>Qué cambia la decisión</th><td><strong>Freno:</strong> si close-match junta $18 sin compra desde la carga, $0,60. Si el ACoS de dos semanas sumadas pasa de 33%, «tongue scraper» vuelve a $0,74.</td></tr>
+</table></li>
+
+<li><span class="p-tit">Ubicaciones: parte superior de +90% a +60% <span class="etq etq-ahorro">Cortar gasto</span></span>
+<span class="p-tag">3 min · hoy 30-12</span>
+<table class="p-tab">
+<tr><th>Dónde</th><td>advertising.amazon.com &rarr; <em>Campañas</em> &rarr; <strong>MANUAL EXACTA - 11/4/2026 - ZRICEROS</strong> &rarr; <em>Configuración</em> &rarr; <em>Ajustes de puja por ubicación</em> &rarr; <em>Parte superior de la búsqueda</em>.</td></tr>
+<tr><th>Qué poner</th><td>60 (hoy 90). Dos semanas seguidas la parte superior dio 2 compras con 16 clics; esta semana cuesta $1,39 por clic y su ACoS es 56%, pegado al equilibrio de 55,7%. Resto de la búsqueda (+43) y páginas de producto (sin ajuste) no se tocan.</td></tr>
+<tr><th>Resultado esperado</th><td>Menos gasto donde no gana ($22,26 esta semana) y más peso para el resto de la búsqueda, que vendió 27 compras con ACoS 32%.</td></tr>
+<tr><th>Cómo y cuándo se mide</th><td>Informe de ubicación del martes 5-01: fila «Parte superior de la búsqueda» de la manual (clics, gasto, compras).</td></tr>
+<tr><th>Qué cambia la decisión</th><td><strong>Freno:</strong> vuelve a 90 si en la semana 18 la parte superior da 3 compras o más con ACoS menor a 40%. Se mide una semana antes de otro cambio.</td></tr>
+</table></li>
+
+</ol>
+</div>
+
+<div class="card tabla">
+<h2 id="cambia">Qué cambiaría estas conclusiones</h2>
+<ul>
+<li>Que el informe del martes 5-01 muestre en la parte superior de la búsqueda cifras distintas de las coincidentes de esta semana: cambia el paso 3.</li>
+<li>Que las ventas totales del informe comercial no acompañen: cambia la ganancia de la cuenta completa, no la de los anuncios.</li>
+<li>Que la prueba de precio del 4-01 ($16,99 hasta el 17-01) mueva la conversión: se reevalúan los pasos 1 y 2 con esas dos semanas.</li>
+<li>Que la tarifa de logística del 15-01-2027 cambie los $7,09: se rehace el margen de $11,08.</li>
+</ul>
+<p class="meta">Fuentes: informes de segmentación y ubicación del 22 al 29-12 (bajados el 30-12); capturas de Seller Central del 30-12; semanas 15 y 16 de sus hojas.</p>
+</div>
+
+<!-- pie-menu -->
+<nav class="zp" aria-label="Hoja anterior y siguiente"><a href="reporte-campanas-zriceros-semana-16.html"><small>← Anterior</small>Seguimiento de Ads · Semana 16</a></nav>
+<!-- /pie-menu -->
+
+<footer>Zriceros Tongue Scraper · B0H6QZGX56 · avances de Amazon Ads ·
+semana 17 (22 – 29 dic 2026) · actualizado 2026-12-30</footer>
+</body>
+</html>
