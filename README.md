@@ -22,7 +22,7 @@ un caso real, no un producto del servidor.
 **Qué no entra:** operar la cuenta. Todo cambio en Seller Central o Campaign
 Manager lo hace el titular de la cuenta; las hojas los proponen con su paso a paso.
 
-**Estado (2026-12-28):** dieciséis semanas de campaña medidas; la última, la semana 16 (15 al 22-12): 22 compras, ACoS 32,3%, +$107,00 antes del cupón. Antes, a 2026-12-11: catorce semanas medidas. Semana 14 (1 al 8-12, ocho días, con datos parciales:
+**Estado (2026-12-30):** diecisiete semanas medidas; la última, la semana 17 (22 al 29-12): 33 compras, ACoS 31,4%, +$159,81 antes del cupón. Semana 16 (15 al 22-12): 22 compras, ACoS 32,3%, +$107,00. Antes, a 2026-12-11: catorce semanas medidas. Semana 14 (1 al 8-12, ocho días, con datos parciales:
 faltan el informe comercial y el de términos de búsqueda): 11 compras, ACoS 35,6%, +$23,06 antes del cupón; acumulado 117
 raspadores, ACoS 46,7%, −$37,68. Se compraron 2.000 unidades; el disponible era 1.802 el 15-12 (falta confirmar con el historial de envíos cuántas llegaron) y se vendieron 82 en 30 días:
 la reposición no corre y lo urgente es rotar stock antes del 31-08-2027. El plan de la hoja de la semana 14: tres etapas de 30 días, una apuesta por vez con tope de plata y corte (parte
